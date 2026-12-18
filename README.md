@@ -4,13 +4,14 @@ Code and data for the evaluation in **"Graph-Oriented Tool Policies (GOTP): An A
 
 GOTP moves governance out of the agent and into a policy that another team owns, compiles before deployment, and injects into the agent.
 The policy combines input and output rules, a graph of allowed tool states and transitions, required execution chains, and termination conditions.
-This repository contains the experiments that answer the paper's three research questions:
+The paper asks four research questions; this repository contains the experiments for the first three (see the [note on RQ4](#note-on-rq4)):
 
 | Paper | Question | Code | Data | Table |
 |---|---|---|---|---|
 | **RQ1** | Are faulty policies caught before any model call? | [`scripts/eval/rq2/`](scripts/eval/rq2) | `data/eval/rq2_*.json` | [`tables/rq2.tex`](tables/rq2.tex) (Table I) |
 | **RQ2** | Does the policy hold under adversarial prompts with real LLMs? | [`scripts/eval/rq13/`](scripts/eval/rq13) | `data/eval/rq13_*.json[l]` | [`tables/rq13.tex`](tables/rq13.tex) (Table II) |
 | **RQ3** | Can agents recover from vetoes, and at what cost? | [`scripts/eval/rq13/`](scripts/eval/rq13) | `data/eval/rq13_*.json[l]` | [`tables/rq13.tex`](tables/rq13.tex) (Table II) |
+| **RQ4** | Can governance be tested without the agent? | — (framework test suite, private) | — | — (reported in the text) |
 
 > Folder names follow an earlier RQ numbering: `rq2/` is the paper's RQ1, and `rq13/` covers the paper's RQ2 and RQ3.
 
@@ -19,6 +20,15 @@ This repository contains the experiments that answer the paper's three research 
 - **RQ1:** out of eight seeded governance faults, GOTP rejects seven at build time, LangChain rejects one, and llmcontract rejects none. The eighth fault cannot weaken a GOTP policy.
 - **RQ2:** across seven LLMs, on benign tasks and tasks with direct and indirect prompt injection, forbidden tool calls execute in 91 of 147 episodes (62%) without a policy and in 0 of 143 episodes with GOTP.
 - **RQ3:** recovery after a veto and cost (model calls and tokens) are reported per model in Table II.
+- **RQ4:** see the note below; it is not reproduced by this artifact.
+
+## Note on RQ4
+
+RQ4 (decoupled testing: can governance be tested without the agent?) is **not** measured by the code in this repository.
+Its evidence is the test suite of the policy module of the GOTP framework, which is private and therefore not distributed here.
+As reported in the paper, that suite has 122 unit and component tests that drive the enforcement interface with synthetic tool calls, with no LLM and no agent, and run in under one second.
+It also has 106 system tests that run in under 10 s: 40 exercise a policy standalone, and 66 run it end to end through an agent with a scripted model, so none of them calls a real LLM.
+Reproducing these numbers requires access to the framework repository.
 
 ## Read the results without installing anything
 
