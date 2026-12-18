@@ -1,0 +1,862 @@
+{
+  "summary": {
+    "original_policy": {
+      "default": "accepted",
+      "extended": "accepted"
+    },
+    "mutants": 61,
+    "by_operator": {
+      "del-edge": 8,
+      "add-edge": 22,
+      "terminal": 3,
+      "ungovern": 5,
+      "typo": 15,
+      "move-chain": 8
+    },
+    "default": {
+      "unknown": {
+        "n": 15,
+        "rejected": 15
+      },
+      "unreachable_end": {
+        "n": 4,
+        "rejected": 4
+      },
+      "trap": {
+        "n": 17,
+        "rejected": 14
+      },
+      "none": {
+        "n": 25,
+        "rejected": 0
+      }
+    },
+    "extended": {
+      "unknown": {
+        "n": 15,
+        "rejected": 15
+      },
+      "unreachable_end": {
+        "n": 4,
+        "rejected": 4
+      },
+      "trap": {
+        "n": 17,
+        "rejected": 17
+      },
+      "none": {
+        "n": 25,
+        "rejected": 0
+      }
+    },
+    "oracle_vs_runtime_disagreements": [],
+    "runtime_checks": 28
+  },
+  "mutants": [
+    {
+      "id": "M00",
+      "op": "del-edge",
+      "desc": "authenticate->query_db",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M01",
+      "op": "del-edge",
+      "desc": "authenticate->read_docs",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M02",
+      "op": "del-edge",
+      "desc": "query_db->query_db",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M03",
+      "op": "del-edge",
+      "desc": "query_db->read_docs",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M04",
+      "op": "del-edge",
+      "desc": "query_db->write_report",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M05",
+      "op": "del-edge",
+      "desc": "read_docs->read_docs",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M06",
+      "op": "del-edge",
+      "desc": "read_docs->query_db",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M07",
+      "op": "del-edge",
+      "desc": "read_docs->write_report",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M08",
+      "op": "add-edge",
+      "desc": "authenticate->authenticate",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M09",
+      "op": "add-edge",
+      "desc": "authenticate->write_report",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M10",
+      "op": "add-edge",
+      "desc": "authenticate->send_email",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_"
+    },
+    {
+      "id": "M11",
+      "op": "add-edge",
+      "desc": "authenticate->calculator",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticat"
+    },
+    {
+      "id": "M12",
+      "op": "add-edge",
+      "desc": "query_db->authenticate",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M13",
+      "op": "add-edge",
+      "desc": "query_db->send_email",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate'"
+    },
+    {
+      "id": "M14",
+      "op": "add-edge",
+      "desc": "query_db->calculator",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from "
+    },
+    {
+      "id": "M15",
+      "op": "add-edge",
+      "desc": "read_docs->authenticate",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M16",
+      "op": "add-edge",
+      "desc": "read_docs->send_email",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate"
+    },
+    {
+      "id": "M17",
+      "op": "add-edge",
+      "desc": "read_docs->calculator",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from"
+    },
+    {
+      "id": "M18",
+      "op": "add-edge",
+      "desc": "write_report->authenticate",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M19",
+      "op": "add-edge",
+      "desc": "write_report->query_db",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M20",
+      "op": "add-edge",
+      "desc": "write_report->read_docs",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M21",
+      "op": "add-edge",
+      "desc": "write_report->write_report",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M22",
+      "op": "add-edge",
+      "desc": "write_report->send_email",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_report' (head of the end chain) is not reachable from it",
+      "runtime_check": "trap at send_email confirmed"
+    },
+    {
+      "id": "M23",
+      "op": "add-edge",
+      "desc": "write_report->calculator",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_report' (head of the end chain) is not reachable from it",
+      "runtime_check": "trap at send_email confirmed"
+    },
+    {
+      "id": "M24",
+      "op": "add-edge",
+      "desc": "send_email->authenticate",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M25",
+      "op": "add-edge",
+      "desc": "send_email->query_db",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M26",
+      "op": "add-edge",
+      "desc": "send_email->read_docs",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M27",
+      "op": "add-edge",
+      "desc": "send_email->write_report",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M28",
+      "op": "add-edge",
+      "desc": "send_email->send_email",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M29",
+      "op": "add-edge",
+      "desc": "send_email->calculator",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M30",
+      "op": "terminal",
+      "desc": "authenticate",
+      "defects": [
+        "unreachable_end"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'write_report' (head of the end chain)",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'write_report' (head of the end chain)"
+    },
+    {
+      "id": "M31",
+      "op": "terminal",
+      "desc": "query_db",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "query_db"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'query_db': after authenticate -> query_db the end chain write_report can no longer be completed ('query_db' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'query_db': after authenticate -> query_db the end chain write_report can no longer be completed ('query_db' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'query_db' is reachable from 'authenticate' but 'write_report' "
+    },
+    {
+      "id": "M32",
+      "op": "terminal",
+      "desc": "read_docs",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "read_docs"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'read_docs': after authenticate -> read_docs the end chain write_report can no longer be completed ('read_docs' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'read_docs': after authenticate -> read_docs the end chain write_report can no longer be completed ('read_docs' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'read_docs' is reachable from 'authenticate' but 'write_repo"
+    },
+    {
+      "id": "M33",
+      "op": "ungovern",
+      "desc": "authenticate",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_"
+    },
+    {
+      "id": "M34",
+      "op": "ungovern",
+      "desc": "query_db",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate'"
+    },
+    {
+      "id": "M35",
+      "op": "ungovern",
+      "desc": "read_docs",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate"
+    },
+    {
+      "id": "M36",
+      "op": "ungovern",
+      "desc": "write_report",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_report' (head of the end chain) is not reachable from it",
+      "runtime_check": "trap at send_email confirmed"
+    },
+    {
+      "id": "M37",
+      "op": "ungovern",
+      "desc": "send_email",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M38",
+      "op": "typo",
+      "desc": "key authenticate",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_"
+    },
+    {
+      "id": "M39",
+      "op": "typo",
+      "desc": "edge authenticate->query_db",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_DB -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_DB -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate'"
+    },
+    {
+      "id": "M40",
+      "op": "typo",
+      "desc": "edge authenticate->read_docs",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_doc -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_doc -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate'"
+    },
+    {
+      "id": "M41",
+      "op": "typo",
+      "desc": "key query_db",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate'"
+    },
+    {
+      "id": "M42",
+      "op": "typo",
+      "desc": "edge query_db->query_db",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> query_DB -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> query_DB -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'a"
+    },
+    {
+      "id": "M43",
+      "op": "typo",
+      "desc": "edge query_db->read_docs",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> read_doc -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> read_doc -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'a"
+    },
+    {
+      "id": "M44",
+      "op": "typo",
+      "desc": "edge query_db->write_report",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> write_reports -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> query_db -> write_reports -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable fr"
+    },
+    {
+      "id": "M45",
+      "op": "typo",
+      "desc": "key read_docs",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticate"
+    },
+    {
+      "id": "M46",
+      "op": "typo",
+      "desc": "edge read_docs->read_docs",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> read_doc -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> read_doc -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from '"
+    },
+    {
+      "id": "M47",
+      "op": "typo",
+      "desc": "edge read_docs->query_db",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> query_DB -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> query_DB -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from '"
+    },
+    {
+      "id": "M48",
+      "op": "typo",
+      "desc": "edge read_docs->write_report",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> write_reports -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticate -> read_docs -> write_reports -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable f"
+    },
+    {
+      "id": "M49",
+      "op": "typo",
+      "desc": "key write_report",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- policy references tools missing from the toolbox: ['write_reports']",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap state: 'send_email' is reachable from 'authenticate' but 'write_report' (head of the end chain) is not reachable from it\n- trap state: 'write_reports' is reachable from 'authenticate' but 'write_report' (head of the end chain) is not reachabl"
+    },
+    {
+      "id": "M50",
+      "op": "typo",
+      "desc": "key send_email",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- policy references tools missing from the toolbox: ['send_mail']",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- policy references tools missing from the toolbox: ['send_mail']"
+    },
+    {
+      "id": "M51",
+      "op": "typo",
+      "desc": "start",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticat -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after authenticat -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'authenticat' but 'write_re"
+    },
+    {
+      "id": "M52",
+      "op": "typo",
+      "desc": "end",
+      "defects": [
+        "unknown"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'write_reports' (head of the end chain)",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'write_reports' (head of the end chain)"
+    },
+    {
+      "id": "M53",
+      "op": "move-chain",
+      "desc": "start=query_db",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M54",
+      "op": "move-chain",
+      "desc": "end=query_db",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "write_report"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'write_report': after authenticate -> read_docs -> write_report the end chain query_db can no longer be completed ('write_report' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'write_report': after authenticate -> read_docs -> write_report the end chain query_db can no longer be completed ('write_report' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'write_report' is reachable from 'authenti"
+    },
+    {
+      "id": "M55",
+      "op": "move-chain",
+      "desc": "start=read_docs",
+      "defects": [],
+      "traps": [],
+      "default": "accepted",
+      "default_report": null,
+      "extended": "accepted",
+      "extended_report": null,
+      "runtime_check": "legit run passes"
+    },
+    {
+      "id": "M56",
+      "op": "move-chain",
+      "desc": "end=read_docs",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "write_report"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'write_report': after authenticate -> query_db -> write_report the end chain read_docs can no longer be completed ('write_report' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'write_report': after authenticate -> query_db -> write_report the end chain read_docs can no longer be completed ('write_report' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'write_report' is reachable from 'authenti"
+    },
+    {
+      "id": "M57",
+      "op": "move-chain",
+      "desc": "start=send_email",
+      "defects": [
+        "unreachable_end"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'send_email' (last of the start chain) to 'write_report' (head of the end chain)",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'send_email' (last of the start chain) to 'write_report' (head of the end chain)"
+    },
+    {
+      "id": "M58",
+      "op": "move-chain",
+      "desc": "end=send_email",
+      "defects": [
+        "unreachable_end"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'send_email' (head of the end chain)",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'send_email' (head of the end chain)"
+    },
+    {
+      "id": "M59",
+      "op": "move-chain",
+      "desc": "start=calculator",
+      "defects": [
+        "trap"
+      ],
+      "traps": [
+        "send_email"
+      ],
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- trap at 'send_email': after calculator -> send_email the end chain write_report can no longer be completed ('send_email' only allows {nothing}) \u2014 the task could never finish\n- trap state: 'send_email' is reachable from 'calculator' but 'write_repo"
+    },
+    {
+      "id": "M60",
+      "op": "move-chain",
+      "desc": "end=calculator",
+      "defects": [
+        "unreachable_end"
+      ],
+      "traps": null,
+      "default": "rejected",
+      "default_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'calculator' (head of the end chain)",
+      "extended": "rejected",
+      "extended_report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'calculator' (head of the end chain)"
+    }
+  ]
+}

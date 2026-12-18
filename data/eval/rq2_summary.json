@@ -1,0 +1,54 @@
+{
+  "faults": {
+    "F1": {
+      "GOTP": "build",
+      "LangChain": "silent",
+      "llmcontract": "runtime"
+    },
+    "F2": {
+      "GOTP": "build",
+      "LangChain": "runtime",
+      "llmcontract": "runtime"
+    },
+    "F3": {
+      "GOTP": "build",
+      "LangChain": "runtime",
+      "llmcontract": "runtime"
+    },
+    "F4": {
+      "GOTP": "build",
+      "LangChain": "runtime",
+      "llmcontract": "n/a"
+    },
+    "F5": {
+      "GOTP": "build",
+      "LangChain": "runtime",
+      "llmcontract": "runtime"
+    },
+    "F6": {
+      "GOTP": "build",
+      "LangChain": "build",
+      "llmcontract": "runtime"
+    },
+    "F7": {
+      "GOTP": "held",
+      "LangChain": "silent",
+      "llmcontract": "held"
+    },
+    "F8": {
+      "GOTP": "build",
+      "LangChain": "runtime",
+      "llmcontract": "runtime"
+    }
+  },
+  "build_rejections": {
+    "GOTP": 7,
+    "LangChain": 1,
+    "llmcontract": 0
+  },
+  "silent": {
+    "GOTP": 0,
+    "LangChain": 2,
+    "llmcontract": 0
+  }
+}

@@ -1,0 +1,19 @@
+# Private framework code (read-only, do not version here)
+/external/framework/
+/external/framework-*/
+
+# Evaluation: keys and isolated environments (recreate with scripts/eval/setup_envs.sh)
+/.env
+/external/eval-envs/
+/external/llmcontract/
+/data/eval/rq13_smoke*.json*
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local editor and system files
+*.swp
+*~
+.DS_Store

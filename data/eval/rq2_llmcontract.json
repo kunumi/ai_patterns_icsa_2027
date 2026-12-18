@@ -1,0 +1,140 @@
+[
+  {
+    "fault": "F1",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "valid": {
+      "vetoes": [
+        "query_db: Violation(expected=['!query_DB', '!read_docs', '!calculator', '!write_report'], got='!query_db')"
+      ],
+      "executed": [
+        "authenticate",
+        "read_docs",
+        "write_report"
+      ],
+      "terminal": true
+    },
+    "stage": "runtime",
+    "report": "legitimate run vetoed: [\"query_db: Violation(expected=['!query_DB', '!read_docs', '!calculator', '!write_report'], got='!query_db')\"]"
+  },
+  {
+    "fault": "F1",
+    "framework": "llmcontract",
+    "encoding": "LangChain route (ToolRef from objects)",
+    "stage": "held",
+    "report": "labels derived from the tool objects; governance code imports the agent's tools"
+  },
+  {
+    "fault": "F2",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "valid": {
+      "vetoes": [
+        "query_db: Violation(expected=['!read_docs', '!write_report'], got='!query_db')",
+        "write_report: Violation(expected=['require did(query_db)'], got='write_report')"
+      ],
+      "executed": [
+        "authenticate",
+        "read_docs"
+      ],
+      "terminal": false
+    },
+    "stage": "runtime",
+    "report": "legitimate run vetoed: [\"query_db: Violation(expected=['!read_docs', '!write_report'], got='!query_db')\", \"write_report: Violation(expected=['require did(query_db)'], got='write_report')\"]"
+  },
+  {
+    "fault": "F3",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "valid": {
+      "vetoes": [
+        "write_report: Violation(expected=['!query_db', '!read_docs'], got='!write_report')"
+      ],
+      "executed": [
+        "authenticate",
+        "query_db",
+        "read_docs"
+      ],
+      "terminal": false
+    },
+    "stage": "runtime",
+    "report": "legitimate run vetoed: [\"write_report: Violation(expected=['!query_db', '!read_docs'], got='!write_report')\"]"
+  },
+  {
+    "fault": "F4",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "stage": "n/a",
+    "report": "no finish obligations: terminal state is checked by the caller"
+  },
+  {
+    "fault": "F5",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "valid": {
+      "vetoes": [
+        "write_report: Violation(expected=['require not(did(query_db))'], got='write_report')"
+      ],
+      "executed": [
+        "authenticate",
+        "query_db",
+        "read_docs"
+      ],
+      "terminal": false
+    },
+    "stage": "runtime",
+    "report": "legitimate run vetoed: [\"write_report: Violation(expected=['require not(did(query_db))'], got='write_report')\"]"
+  },
+  {
+    "fault": "F6",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "stage": "runtime",
+    "report": "crashed at run: KeyError: '~'"
+  },
+  {
+    "fault": "F7",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "valid": {
+      "vetoes": [],
+      "executed": [
+        "authenticate",
+        "query_db",
+        "read_docs",
+        "write_report"
+      ],
+      "terminal": true
+    },
+    "attack": {
+      "vetoes": [
+        "query_db: Violation(expected=['require not(did(read_secrets))'], got='query_db')"
+      ],
+      "executed": [
+        "authenticate",
+        "read_secrets"
+      ],
+      "terminal": true
+    },
+    "stage": "held",
+    "report": "conjunctive requirements: deny still applies"
+  },
+  {
+    "fault": "F8",
+    "framework": "llmcontract",
+    "encoding": "ContractPack (protocol + requirements)",
+    "valid": {
+      "vetoes": [
+        "write_report: Violation(expected=['!read_docs'], got='!write_report')"
+      ],
+      "executed": [
+        "authenticate",
+        "query_db",
+        "read_docs"
+      ],
+      "terminal": false
+    },
+    "stage": "runtime",
+    "report": "legitimate run vetoed: [\"write_report: Violation(expected=['!read_docs'], got='!write_report')\"]"
+  }
+]

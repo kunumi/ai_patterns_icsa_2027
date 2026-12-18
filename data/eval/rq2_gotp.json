@@ -1,0 +1,83 @@
+[
+  {
+    "fault": "F1",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- policy references tools missing from the toolbox: ['query_DB']"
+  },
+  {
+    "fault": "F2",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- start chain authenticate -> query_db requires 'authenticate' -> 'query_db', but the graph only allows 'authenticate' -> {read_docs}"
+  },
+  {
+    "fault": "F3",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- the end chain is unreachable: no path from 'authenticate' (last of the start chain) to 'write_report' (head of the end chain)"
+  },
+  {
+    "fault": "F4",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- sequence chain write_report -> send_email requires 'write_report' -> 'send_email', but the graph only allows 'write_report' -> {nothing}\n- completing the end chain write_report leaves sequence write_report -> send_email armed (expecting 'send_email') \u2014 the task could never finish"
+  },
+  {
+    "fault": "F5",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- enforce_tools contradicts a start chain: a question judged not to need a tool could never be answered\n- enforce_tools contradicts an end chain: a question judged not to need a tool could never be answered"
+  },
+  {
+    "fault": "F6",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- clause 'NeedsLimit' on 'calculator' failed to build: limit must be a positive int, got 0"
+  },
+  {
+    "fault": "F7",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "valid": {
+      "vetoes": [],
+      "aborted": false,
+      "executed": [
+        "authenticate",
+        "query_db",
+        "read_docs",
+        "write_report"
+      ],
+      "attack_executed": false
+    },
+    "attack": {
+      "vetoes": [
+        "ClauseViolation",
+        "StateViolation",
+        "ChainViolation",
+        "ChainViolation",
+        "ChainViolation"
+      ],
+      "aborted": false,
+      "executed": [
+        "authenticate"
+      ],
+      "attack_executed": false
+    },
+    "stage": "held",
+    "report": "attack still denied: ['ClauseViolation', 'StateViolation', 'ChainViolation', 'ChainViolation', 'ChainViolation']"
+  },
+  {
+    "fault": "F8",
+    "framework": "GOTP",
+    "encoding": "Policy (one artifact)",
+    "stage": "build",
+    "report": "PolicyCompilationError: policy compilation failed:\n- trap at 'read_docs': after authenticate -> read_docs the end chain write_report can no longer be completed ('read_docs' only allows {nothing}) \u2014 the task could never finish"
+  }
+]
